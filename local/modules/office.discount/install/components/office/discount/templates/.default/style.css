@@ -1,0 +1,150 @@
+.office-discount {
+    --discount-ink: #182b21;
+    --discount-muted: #4a5b52;
+    --discount-green: #236742;
+    --discount-border: #d3ded7;
+    max-width: 62rem;
+    margin: 0 0 2.5rem;
+    color: var(--discount-ink);
+}
+
+.office-discount__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1rem;
+}
+
+.office-discount__card,
+.office-discount__result {
+    min-width: 0;
+    padding: clamp(1.125rem, 3vw, 2rem);
+    border: 1px solid var(--discount-border);
+    border-radius: 1rem;
+    background: #fff;
+}
+
+.office-discount__card--offer {
+    background: #eef7ef;
+}
+
+.office-discount__card h2 {
+    margin: 0 0 .625rem;
+    color: var(--discount-ink);
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    line-height: 1.25;
+}
+
+.office-discount__card p {
+    margin: 0 0 1.125rem;
+    color: var(--discount-muted);
+    line-height: 1.5;
+}
+
+.office-discount__card label {
+    display: block;
+    margin-bottom: .375rem;
+    font-weight: 600;
+}
+
+.office-discount .office-discount__input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 2.875rem;
+    margin-bottom: .75rem;
+    padding: .625rem .75rem;
+    border: 1px solid #879990;
+    border-radius: .5rem;
+    background: #fff;
+    color: var(--discount-ink);
+    font: 1rem ui-monospace, Menlo, Consolas, monospace;
+}
+
+.office-discount .office-discount__button {
+    min-height: 2.875rem;
+    padding: .625rem 1rem;
+    border: 1px solid var(--discount-green);
+    border-radius: .5rem;
+    background: #fff;
+    color: var(--discount-green);
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+}
+
+.office-discount .office-discount__button:hover {
+    background: #edf5ef;
+}
+
+.office-discount .office-discount__button--primary {
+    background: var(--discount-green);
+    color: #fff;
+}
+
+.office-discount .office-discount__button--primary:hover {
+    background: #184c30;
+}
+
+.office-discount :is(button, input):focus-visible {
+    outline: 3px solid #236742;
+    outline-offset: 3px;
+}
+
+.office-discount__card .office-discount__hint,
+.office-discount__hint {
+    margin: .75rem 0 0;
+    color: var(--discount-muted);
+    font-size: .875rem;
+}
+
+.office-discount__hint:empty {
+    margin: 0;
+}
+
+.office-discount__result {
+    margin-top: 1rem;
+    border-left: .25rem solid var(--discount-green);
+    background: #f5faf6;
+}
+
+.office-discount__message {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.office-discount__code-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .625rem;
+    margin-top: .375rem;
+}
+
+.office-discount__code-row code {
+    min-width: 0;
+    padding: .625rem .75rem;
+    border: 1px solid var(--discount-border);
+    border-radius: .5rem;
+    background: #fff;
+    color: var(--discount-ink);
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+@media (max-width: 36rem) {
+    .office-discount__card .office-discount__button,
+    .office-discount__code-row .office-discount__button {
+        width: 100%;
+    }
+}
+
+.office-discount .office-discount__button:disabled {
+    opacity: .7;
+    cursor: wait;
+}
+
+.office-discount [hidden] {
+    display: none;
+}
